@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Secure Chat</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/chat.js" defer></script>
+</head>
+<body>
+<section class="gate" id="gate-start" hidden>
+  <h1>Quantum Secure Chat</h1>
+  <p>A private conversation between two people. Every message gets its own key, and is held back if that key exchange looks tampered with.</p>
+  <div class="field">
+    <label for="name">Your name</label>
+    <input type="text" id="name" maxlength="32" autocomplete="off">
+  </div>
+  <div class="choices">
+    <form id="create">
+      <h2>Start a chat</h2>
+      <p class="muted">You get an invite to give to one other person.</p>
+      <button>Create invite</button>
+    </form>
+    <form id="join">
+      <h2>Join a chat</h2>
+      <p class="muted"><label for="invite-in">Paste the invite you were given.</label></p>
+      <input type="text" id="invite-in" autocomplete="off" spellcheck="false">
+      <button>Join</button>
+    </form>
+  </div>
+  <p class="toast" id="start-error" role="alert"></p>
+</section>
+
+<section class="gate" id="gate-wait" hidden>
+  <h1 id="wait-title"></h1>
+  <p id="wait-text"></p>
+  <div id="wait-invite">
+    <div class="invite num" id="invite-out"></div>
+    <div class="row"><button id="copy">Copy invite</button><button class="plain" data-leave>Cancel</button></div>
+  </div>
+  <div class="row" id="wait-actions"><button id="reconnect">Reconnect</button><button class="plain" data-leave>Leave</button></div>
+</section>
+
+<div class="app" id="chat" hidden>
+  <header class="bar">
+    <div class="who"><h1 class="small muted" id="me"></h1><p><strong id="peer"></strong> <span class="muted" id="link"></span></p></div>
+    <button class="plain" id="safety-toggle" aria-expanded="false" aria-controls="safety">Verify contact</button>
+    <button class="plain" data-leave>Leave chat</button>
+  </header>
+  <section class="safety" id="safety" hidden>
+    <p>Read these numbers to each other in person or on a call. If they match, nobody is in the middle.</p>
+    <p class="code num" id="safety-code"></p>
+  </section>
+  <main class="talk">
+    <ol class="log" id="log" aria-live="polite"></ol>
+    <p class="toast" id="error" role="alert"></p>
+    <form class="compose" id="compose">
+      <textarea id="text" aria-label="Message" placeholder="Write a message" maxlength="4000"></textarea>
+      <button id="send">Send</button>
+    </form>
+  </main>
+  <aside class="inspect" id="inspect" aria-label="Key exchange details">
+    <div>
+      <h2>Key exchange</h2>
+      <p class="muted" id="ins-which"></p>
+    </div>
+    <p class="verdict" id="verdict" hidden></p>
+    <div id="ins-photons" hidden>
+      <h3 class="small" id="photon-title"></h3>
+      <div class="photons" id="photons" role="img"></div>
+      <div class="key small muted">
+        <span><span class="dot"></span>+ basis</span><span><span class="dot x"></span>× basis</span><span>Faded: bases differed, discarded</span>
+      </div>
+    </div>
+    <div id="ins-qber" hidden>
+      <div class="scale"><h3 class="small">Error rate</h3><strong class="num" id="qber"></strong></div>
+      <div class="meter" id="meter"><div class="track"><div class="fill" id="fill"></div></div><div class="limit"></div></div>
+      <p class="small muted">The mark is the 11% limit. Eve intercepting every qubit causes about 25%.</p>
+    </div>
+    <div id="ins-funnel" hidden>
+      <h3 class="small">From qubits to key</h3>
+      <dl class="funnel num" id="funnel"></dl>
+    </div>
+    <div id="ins-circuit" hidden>
+      <button class="plain" id="circuit">Show circuit for the first 8 qubits</button>
+      <img class="circuit" id="circuit-img" alt="Quantum circuit: preparation in the sender's basis, then measurement in the receiver's basis" hidden>
+    </div>
+    <div>
+      <label class="small" for="block">Qubits per message</label>
+      <select id="block"></select>
+      <p class="small muted">Larger blocks tolerate more noise and take longer.</p>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,7 +1,6 @@
-streamlit
-numpy
-cryptography
-qiskit
-qiskit-aer
-matplotlib
-pylatexenc
+aiohttp>=3.10
+cryptography>=48.0
+numpy>=2.0
+qiskit>=2.0
+matplotlib>=3.9
+pylatexenc>=2.10

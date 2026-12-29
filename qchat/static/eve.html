@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eve's console</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script src="/eve.js" defer></script>
+</head>
+<body class="eve">
+<main>
+  <header>
+    <h1>Eve's console</h1>
+    <p class="muted" id="intro">You control the network between two people. Attack their quantum channel, and see everything the relay sees.</p>
+  </header>
+  <section>
+    <div class="control">
+      <label for="intercept">Qubits intercepted <output class="num" id="intercept-out">0%</output></label>
+      <input type="range" id="intercept" min="0" max="100" value="0">
+      <p class="small muted">Measured in a random basis, then sent on.</p>
+    </div>
+    <div class="control">
+      <label for="noise">Fibre noise <output class="num" id="noise-out">0%</output></label>
+      <input type="range" id="noise" min="0" max="15" step="0.5" value="0">
+      <p class="small muted">Bit flips that happen without any attacker.</p>
+    </div>
+    <div class="outcome">
+      <p>Expected error rate: <strong class="num" id="expected">0.0%</strong></p>
+      <p class="muted" id="outcome"></p>
+    </div>
+    <div class="row"><button id="all">Intercept everything</button><button class="plain" id="none">Stop attacking</button></div>
+    <dl class="totals">
+      <div><dt class="muted small">Chats connected</dt><dd id="rooms">0</dd></div>
+      <div><dt class="muted small">Qubits passed</dt><dd id="qubits">0</dd></div>
+      <div><dt class="muted small">Qubits you measured</dt><dd id="measured">0</dd></div>
+      <div><dt class="muted small">Frames captured</dt><dd id="frames">0</dd></div>
+    </dl>
+  </section>
+  <section>
+    <h2>Captured traffic</h2>
+    <p class="muted">Message text never appears here. Sizes, timing and who is connected do.</p>
+    <ol class="feed" id="feed"></ol>
+  </section>
+</main>
+</body>
+</html>
